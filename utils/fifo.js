@@ -121,7 +121,7 @@ async function createInventoryLot({
   sourceDocumentNo,
   additionalData = {}
 }) {
-  if (!productId || !qty || qty <= 0 || !costPerUnit || costPerUnit < 0) {
+  if (!productId || !qty || qty <= 0 || costPerUnit === null || costPerUnit === undefined || costPerUnit < 0) {
     throw new Error('Invalid parameters for creating inventory lot');
   }
 
